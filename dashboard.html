@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>📊 Task Dashboard</h1>
+        <p>Manage your tasks efficiently</p>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="task-controls">
+            <a href="/add_task">➕ Add New Task</a>
+            <a href="/logout">🚪 Logout</a>
+        </div>
+
+        {% if tasks %}
+        <h3>Your Tasks ({{ tasks|length }})</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Task Title</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td><strong>{{ task.title }}</strong></td>
+                    <td>
+                        <span class="task-status {% if task.status == 'Completed' %}completed{% endif %}">
+                            {% if task.status == 'Pending' %}⏳ Pending{% else %}✅ Completed{% endif %}
+                        </span>
+                    </td>
+                    <td class="task-actions">
+                        <a href="/complete/{{ task.id }}" class="complete">✓ Complete</a>
+                        <a href="/edit/{{ task.id }}" class="edit">✏️ Edit</a>
+                        <a href="/delete/{{ task.id }}" class="delete" onclick="return confirm('Delete this task?')">🗑️ Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div style="text-align: center; padding: 40px; color: #718096;">
+            <h3>No tasks yet!</h3>
+            <p>Start by <a href="/add_task">adding a new task</a> to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

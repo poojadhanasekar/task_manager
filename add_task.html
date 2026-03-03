@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>➕ Add New Task</h1>
+
+<form method="POST">
+    <label for="title">Task Title</label>
+    <input type="text" id="title" name="title" required placeholder="Enter task title (e.g., Complete project report)">
+    
+    <button type="submit">Add Task</button>
+</form>
+
+<div class="form-links">
+    <p><a href="/dashboard">← Back to Dashboard</a></p>
+</div>
+{% endblock %}
